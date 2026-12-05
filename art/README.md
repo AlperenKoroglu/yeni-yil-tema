@@ -5,7 +5,7 @@ Bu klasördeki `.aseprite` dosyaları temadaki piksel çizimlerin kaynağıdır.
 | Dosya | Ne | Boyut |
 | --- | --- | --- |
 | `kardan-adam.aseprite` | El sallayan kardan adam | 34×48, 8 katman, 4 kare |
-| `kuzey-isiklari.aseprite` | Kuzey ışıkları kurdelesi | 196×63, 3 katman |
+| `kuzey-isiklari.aseprite` | Kuzey ışıkları kurdelesi | 241×63, 3 katman |
 | `kar-ve-yildiz.aseprite` | Üç boy kar tanesi ve altın yıldız | 5×5, 4 katman |
 | `balon-kari.aseprite` | Mesaj balonunun üstündeki kar | 48×9, 1 katman |
 
@@ -35,7 +35,7 @@ Bilgisayarda kurdeleyi `../hooks/canli-gokyuzu.ts` 60 fps canlı oynatır. Aynı
 Bütün kurdele dalgalanır: orta çizgi boyunca uzun bir dalga ve üstünde küçük bir kıpırtı ilerler. Işınlar yavaşça kayar, ışık da dalga tepesiyle birlikte akar.
 Canlı kurdele pencerenin üst kenarından asılıdır; pencere büyüyüp küçülse de yukarıda kalır.
 
-Renkleri değiştirirsen aynı renkleri `canli-gokyuzu.ts` içindeki `PALETTE` tablosuna da yaz. Çizimin yüksekliğini değiştirirsen oradaki `STILL_BOTTOM` değerini de 95 + yükseklik × 6,8 yap.
+Renkleri değiştirirsen aynı renkleri `canli-gokyuzu.ts` içindeki `PALETTE` tablosuna da yaz. Çizimin yüksekliğini değiştirirsen oradaki `STILL_BOTTOM` değerini de 95 + yükseklik × 6,8 yap. Genişliğini değiştirirsen `FROM` değerini −(genişlik − 196) × 6,8 yap: sağdaki 196 sütun sahnede x 320'den başlar, shader dalgaları oradan ölçer.
 Shader duran kurdeleyi resimde yeşil, mavi ve mor renklerinden tanıyıp yerine canlısını koyar. Bu yüzden kurdele bu renk ailesinde kalmalı ve duran çizime hareket eklenmemeli.
 
 ## Kar taneleri ve yıldız

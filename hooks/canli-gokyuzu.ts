@@ -48,12 +48,15 @@ import {
 // scene shows alone, with the drawn ribbon in its own place.
 
 // Where the live ribbon hangs, in scene units, which grow with the window as
-// the scene does: from x 320, 1333 across, its top HANG below the window's top
-// edge, reaching DEPTH down at most, waves and mirrored rays included.
+// the scene does. Its waves are measured from scene x LEFT; it runs from FROM
+// to SPAN either side of that, nearly the scene's whole width. Its top is HANG
+// below the window's top edge, and it reaches DEPTH down at most, waves and
+// mirrored rays included.
 const LEFT = 320
+const FROM = -306
 const SPAN = 1333
 const HANG = 70
-const DEPTH = 475
+const DEPTH = 485
 // One row of the drawing, and the live ribbon's pixel.
 const ROW = 6.8
 const PIXEL = 3.4
@@ -105,7 +108,7 @@ function ribbon(x: number, y: number, cx: number, cy: number): number {
   // The middle line, rising gently to the right, with the long wave and the
   // small ripple running along it.
   const middle = 251.6 - (54.4 * x) / SPAN + 28 * sin(0.0121 * x - 1.26 * time) + 4 * sin(0.035 * x + 1.96 * time + 1.7)
-  const ends = min(smoothstep(0, 1, x / 163), smoothstep(0, 1, (SPAN - x) / 109))
+  const ends = min(smoothstep(0, 1, (x - FROM) / 163), smoothstep(0, 1, (SPAN - x) / 109))
   const swell = noise((x - 38 * time) / 102, 3)
   const streak = noise((x + 6 * time) / 17.7, 40)
   const fine = noise((x - 2 * time) / 5, 77)
@@ -165,9 +168,9 @@ export default shader({
       const x = p.point.x / zoom - LEFT
       const down = (size.y - p.point.y) / zoom - HANG
       const still = 1000 - p.point.y / zoom
-      const live = x >= 0 && x < SPAN && down >= 0 && down < DEPTH
+      const live = x >= FROM && x < SPAN && down >= 0 && down < DEPTH
       let sky = vec4(0)
-      const nearStill = x >= -BLUR && x < SPAN + BLUR && still >= STILL_TOP - BLUR && still < STILL_BOTTOM + BLUR
+      const nearStill = x >= FROM - BLUR && x < SPAN + BLUR && still >= STILL_TOP - BLUR && still < STILL_BOTTOM + BLUR
       if (live || nearStill) {
         const under = scene.sample(p.uv)
         // The still ribbon is told by its colour: strongly tinted, with green
@@ -181,7 +184,7 @@ export default shader({
           step(under.r + 0.001, max(under.g, under.b)) *
           step(STILL_TOP - BLUR, still) *
           (1 - step(STILL_BOTTOM + BLUR, still)) *
-          step(-BLUR, x) *
+          step(FROM - BLUR, x) *
           (1 - step(SPAN + BLUR, x))
         const bare = 1 - step(0.08, high)
         let index = -1

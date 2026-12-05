@@ -35,10 +35,11 @@ const ARTS = {
     name: 'PIXEL_AURORA',
     prefix: 'kz',
     pixel: 6.8,
-    // Still: hooks/canli-gokyuzu.ts plays the same curtain live over it, on
+    // Still: hooks/canli-gokyuzu.ts plays the same ribbon live over it, on
     // this grid and in these colours, and finds it in the picture by its
-    // colours, so nothing here may fade or move.
-    place: () => [320, 95],
+    // colours, so nothing here may fade or move. Its 196th column from the
+    // right starts at scene x 320, where the shader measures its waves from.
+    place: a => [320 - (a.w - 196) * 6.8, 95],
   },
   'kar-ve-yildiz': { kind: 'symbols', name: 'PIXEL_SKY', prefix: 'kt', pixel: 3.4 },
   'balon-kari': { kind: 'fill', name: 'PIXEL_BUBBLE_SNOW', pixel: 2 },
