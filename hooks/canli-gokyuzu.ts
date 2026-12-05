@@ -49,14 +49,14 @@ import {
 
 // Where the live ribbon hangs, in scene units, which grow with the window as
 // the scene does. Its waves are measured from scene x LEFT; it runs from FROM
-// to SPAN either side of that, nearly the scene's whole width. Its top is HANG
-// below the window's top edge, and it reaches DEPTH down at most, waves and
-// mirrored rays included.
+// to SPAN either side of that, its left tip past the scene's left edge where it
+// is never seen. Its top is HANG below the window's top edge, and it reaches
+// DEPTH down at most, waves and mirrored rays included.
 const LEFT = 320
-const FROM = -306
+const FROM = -489.6
 const SPAN = 1333
 const HANG = 70
-const DEPTH = 485
+const DEPTH = 490
 // One row of the drawing, and the live ribbon's pixel.
 const ROW = 6.8
 const PIXEL = 3.4

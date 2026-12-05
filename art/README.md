@@ -5,7 +5,7 @@ Bu klasördeki `.aseprite` dosyaları temadaki piksel çizimlerin kaynağıdır.
 | Dosya | Ne | Boyut |
 | --- | --- | --- |
 | `kardan-adam.aseprite` | El sallayan kardan adam | 34×48, 8 katman, 4 kare |
-| `kuzey-isiklari.aseprite` | Kuzey ışıkları kurdelesi | 241×63, 3 katman |
+| `kuzey-isiklari.aseprite` | Kuzey ışıkları kurdelesi | 268×63, 3 katman |
 | `kar-ve-yildiz.aseprite` | Üç boy kar tanesi ve altın yıldız | 5×5, 4 katman |
 | `balon-kari.aseprite` | Mesaj balonunun üstündeki kar | 48×9, 1 katman |
 
