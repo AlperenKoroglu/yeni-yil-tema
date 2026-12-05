@@ -1,14 +1,15 @@
 # Yeni yıl
 
 <p align="center">
-  <img src="docs/sahne.svg" width="100%" alt="Gece gökyüzünde dalgalanan piksel kuzey ışıkları, yağan piksel kar ve kar tepesinde el sallayan piksel kardan adam / Pixel northern lights waving in a night sky, falling pixel snow and a pixel snowman waving from a snowy hill">
+  <img src="docs/sahne.svg" width="49%" alt="Gece gökyüzünde dalgalanan piksel kuzey ışıkları, yağan piksel kar ve kar tepesinde el sallayan piksel kardan adam / Pixel northern lights waving in a night sky, falling pixel snow and a pixel snowman waving from a snowy hill">
+  <img src="docs/uygulamada.png" width="49%" alt="Tema Claude Code'un içinde: yazışmanın arkasında kuzey ışıkları, sağ altta kardan adam / The theme inside Claude Code: northern lights behind the conversation, the snowman in the bottom right">
 </p>
 
 <p align="center"><a href="#türkçe">Türkçe</a> · <a href="#english">English</a></p>
 
 ## Türkçe
 
-Claude masaüstü uygulaması için bir yeni yıl teması (mod). Yukarıdaki sahne temanın kendi arka planıdır.
+Claude masaüstü uygulaması için bir yeni yıl teması (mod). Yukarıda solda temanın kendi arka planı, sağda Claude Code'un içinde nasıl durduğu var.
 
 - Gece mavisi koyu renkler, altın başlıklar ve buz mavisi vurgu.
 - Gökyüzünde piksel kuzey ışıkları: dikey ışınlardan oluşan, iki yana uzanan bir kurdele, 60 fps dalgalanır.
@@ -46,7 +47,7 @@ MIT, `LICENSE` dosyasına bak. `hooks/make-colors.js` ve `hooks/make-colors.d.ts
 
 ## English
 
-A New Year theme (mod) for the Claude desktop app. The scene above is the theme's own backdrop.
+A New Year theme (mod) for the Claude desktop app. Above, on the left, is the theme's own backdrop; on the right, how it looks inside Claude Code.
 
 - Dark night-blue colours, gold headings and an ice-blue accent.
 - Pixel northern lights in the sky: a ribbon of upright rays reaching up and down, waving at 60 fps.
