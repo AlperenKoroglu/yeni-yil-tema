@@ -57,9 +57,11 @@ const DEPTH = 475
 // One row of the drawing, and the live ribbon's pixel.
 const ROW = 6.8
 const PIXEL = 3.4
-// Where the still drawing sits in the scene, whose picture the live one covers.
+// Where the still drawing sits in the scene, whose picture the live one covers,
+// and how far past that its pixels' blurred edges may reach.
 const STILL_TOP = 95
 const STILL_BOTTOM = 524
+const BLUR = 4
 
 // The drawing's colours, from the middle out, its sky last.
 const PALETTE = table([
@@ -165,13 +167,23 @@ export default shader({
       const still = 1000 - p.point.y / zoom
       const live = x >= 0 && x < SPAN && down >= 0 && down < DEPTH
       let sky = vec4(0)
-      if (live || (x >= 0 && x < SPAN && still >= STILL_TOP && still < STILL_BOTTOM)) {
+      const nearStill = x >= -BLUR && x < SPAN + BLUR && still >= STILL_TOP - BLUR && still < STILL_BOTTOM + BLUR
+      if (live || nearStill) {
         const under = scene.sample(p.uv)
+        // The still ribbon is told by its colour: strongly tinted, with green
+        // or blue above red. That holds too where its pixels' edges blend with
+        // the sky or with each other, as they do when the window is large;
+        // flakes (pale) and stars (gold) fail it and stay in front.
+        const high = max(under.r, max(under.g, under.b))
+        const low = min(under.r, min(under.g, under.b))
         const drawn =
-          max(step(0.12, under.g - under.r), step(0.12, under.b - under.r) * step(under.g, under.b)) *
-          step(STILL_TOP, still) *
-          (1 - step(STILL_BOTTOM, still))
-        const bare = 1 - step(0.08, max(under.r, max(under.g, under.b)))
+          step(0.35, (high - low) / max(high, 0.001)) *
+          step(under.r + 0.001, max(under.g, under.b)) *
+          step(STILL_TOP - BLUR, still) *
+          (1 - step(STILL_BOTTOM + BLUR, still)) *
+          step(-BLUR, x) *
+          (1 - step(SPAN + BLUR, x))
+        const bare = 1 - step(0.08, high)
         let index = -1
         if (live) {
           const cx = floor(x / PIXEL)
