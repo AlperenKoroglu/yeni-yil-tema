@@ -1,0 +1,6 @@
+{
+  "name": "yeni-yil-tema",
+  "owner": { "name": "Alperen Köroğlu" },
+  "description": "Claude masaüstü uygulaması için piksel yeni yıl teması",
+  "plugins": [{ "name": "yeni-yil", "source": "./" }]
+}
